@@ -1,7 +1,5 @@
 name: Update gallery from YouTube feed
 on:
-  schedule:
-    - cron: '5 6,21 * * *'
   workflow_dispatch:
     inputs:
       initialize_archive:
