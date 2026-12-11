@@ -4,6 +4,11 @@ on:
     - cron: '5 6,21 * * *'
   workflow_dispatch:
     inputs:
+      initialize_archive:
+        description: 'First archive deployment only: initialize using the verified seed and recent YouTube feed.'
+        required: false
+        type: boolean
+        default: false
       deploy_published_baseline:
         description: 'Deploy the checked-in public catalog only if YouTube RSS is unavailable (not a refresh).'
         required: false
@@ -28,8 +33,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Load the current archive before refreshing
+        env:
+          INITIALIZE_ARCHIVE: ${{ inputs.initialize_archive }}
+        run: |
+          if [ "$INITIALIZE_ARCHIVE" = 'true' ]; then
+            test "$(curl --silent --show-error --max-time 25 --output /tmp/aiwebio-initial-status --write-out '%{http_code}' https://aiwebio.com/archive/index-data.json)" = '404'
+          else
+            curl --fail --silent --show-error --max-time 30 --retry 2 -o archive-state.json 'https://aiwebio.com/archive/index-data.json'
+            python -c 'import json; rows=json.load(open("archive-state.json")); assert isinstance(rows,list) and len(rows)>=16, "Invalid public archive state"'
+          fi
       - name: Build gallery from its public source
         env:
+          AIWEBIO_ARCHIVE_RELEASE: "true"
           AIWEBIO_DEPLOY_PUBLISHED_BASELINE: ${{ inputs.deploy_published_baseline }}
         run: python build.py
       - name: Stage and validate public gallery
@@ -38,8 +54,10 @@ jobs:
           cp index.html feed.xml sitemap.xml robots.txt logo.png CNAME public/
           cp -R thumbs public/
           cp -R watch public/
+          cp -R archive public/
           python - <<'PY'
           from pathlib import Path
+          import json
           import xml.etree.ElementTree as ET
           site = Path('public')
           assert (site / 'CNAME').read_text().strip() == 'aiwebio.com'
@@ -52,6 +70,12 @@ jobs:
               assert (site / 'thumbs' / f'{identifier}.jpg').is_file(), f'Missing thumbnail: {identifier}'
               assert (site / "watch" / identifier / "index.html").is_file(), f"Missing watch page: {identifier}"
           ET.parse(site / 'sitemap.xml')
+          archive = json.loads((site / 'archive' / 'index-data.json').read_text())
+          assert len({record['id'] for record in archive}) == len(archive)
+          for record in archive:
+              identifier = record['id']
+              assert (site / 'watch' / identifier / 'index.html').is_file()
+              assert (site / 'thumbs' / f'{identifier}.jpg').is_file(), f'Missing archive thumbnail: {identifier}'
           PY
       - uses: actions/upload-pages-artifact@v4
         with:
