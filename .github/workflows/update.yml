@@ -3,22 +3,61 @@ on:
   schedule:
     - cron: '5 6,21 * * *'
   workflow_dispatch:
-permissions:
-  contents: write
+
+permissions: {}
+
+concurrency:
+  group: aiwebio-pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild site from YouTube RSS
+      - name: Rebuild gallery from YouTube RSS
         run: python build.py
-      - name: Commit and push if changed
+      - name: Stage and validate public gallery
         run: |
-          git config user.name "aiwebio-bot"
-          git config user.email "367709705+aiwebio@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || git commit -m "Update gallery from YouTube feed"
-          git push
+          mkdir public
+          cp index.html feed.xml sitemap.xml robots.txt logo.png CNAME public/
+          cp -R thumbs public/
+          cp -R watch public/
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          site = Path('public')
+          assert (site / 'CNAME').read_text().strip() == 'aiwebio.com'
+          items = ET.parse(site / 'feed.xml').findall('./channel/item')
+          assert items, 'YouTube feed returned no entries'
+          for item in items:
+              url = item.findtext('link', '')
+              assert url.startswith('https://www.youtube.com/shorts/'), url
+              identifier = url.rsplit('/', 1)[-1]
+              assert (site / 'thumbs' / f'{identifier}.jpg').is_file(), f'Missing thumbnail: {identifier}'
+              assert (site / "watch" / identifier / "index.html").is_file(), f"Missing watch page: {identifier}"
+          ET.parse(site / 'sitemap.xml')
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the refreshed gallery to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
