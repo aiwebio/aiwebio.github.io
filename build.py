@@ -11,7 +11,8 @@ Fetches the AiWebio YouTube channel RSS feed and regenerates the static site:
 
 All external text (titles, descriptions) is HTML- or XML-escaped at output.
 """
-import html, json, os, re, sys, urllib.request, xml.etree.ElementTree as ET
+import html, json, os, re, sys, time, urllib.request, xml.etree.ElementTree as ET
+from urllib.error import HTTPError, URLError
 from datetime import datetime
 
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=UCEvQH2218jqmtV8wDp_dd6w"
@@ -26,9 +27,33 @@ NS = {
 
 
 def fetch_videos():
+    if os.environ.get('AIWEBIO_DEPLOY_PUBLISHED_BASELINE') == 'true':
+        rss = ET.parse(os.path.join(OUT, 'feed.xml'))
+        if rss.findtext('channel/link') != SITE + '/':
+            sys.exit('Unexpected site in the checked-in public feed')
+        baseline = []
+        for item in rss.findall('channel/item'):
+            link = item.findtext('link', '')
+            match = re.fullmatch(r'https://www\.youtube\.com/shorts/([A-Za-z0-9_-]{11})', link)
+            published = datetime.fromisoformat(item.findtext('pubDate').replace('Z', '+00:00')).isoformat()
+            if not match:
+                sys.exit('Unexpected YouTube URL in the checked-in public feed')
+            baseline.append(dict(id=match[1], title=item.findtext('title', ''), date=published[:10],
+                                 published=published, desc=item.findtext('description', '')))
+        return baseline
     req = urllib.request.Request(FEED_URL, headers={"User-Agent": "aiwebio-site-builder/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        root = ET.fromstring(r.read())
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                root = ET.fromstring(r.read(150001))
+            break
+        except HTTPError as exc:
+            if attempt == 2 or exc.code not in {500, 502, 503, 504}:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(10 * (attempt + 1))
     vids = []
     for e in root.findall("atom:entry", NS):
         vid = e.findtext("yt:videoId", namespaces=NS)
