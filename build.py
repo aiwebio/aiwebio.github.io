@@ -135,6 +135,8 @@ CSS = """
 
   .gallery { width:100%; max-width:1080px; margin-top:56px; }
   .gallery-search { max-width:640px; margin:0 auto 22px; text-align:right; }
+  .archive-nav { margin:0 auto 16px; }
+  .archive-nav a { color:#a4fbf9; margin:0 6px; }
   .gallery-search label { display:block; margin-bottom:6px; }
   .search-row { display:flex; gap:8px; }
   .search-row input,.search-row button { font:inherit; border:1px solid #56949b; border-radius:9px; padding:9px 12px; background:#0f283a; color:#f4f1e6; }
@@ -169,16 +171,65 @@ const searchStatus = document.getElementById('search-status');
 const normalize = value => value.normalize('NFKC').toLowerCase()
   .replace(/[\u064b-\u065f\u0670\u0640]/g, '')
   .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي');
-const docs = [...document.querySelectorAll('.card')].map(card => ({
+const grid = document.querySelector('.grid');
+const original = [...grid.querySelectorAll('.card')];
+const docs = original.map(card => ({
   card, text: normalize(card.querySelector('h3').textContent + ' ' + card.dataset.description)
 }));
-function searchGallery() {
+let archiveIndex;
+let querySerial = 0;
+const isArchive = true;
+function resultCard(record) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  const link = document.createElement('a');
+  link.className = 'thumb';
+  link.href = 'https://www.youtube.com/shorts/' + record.id;
+  link.target = '_blank'; link.rel = 'noopener';
+  const image = document.createElement('img');
+  image.src = '/thumbs/' + record.id + '.jpg'; image.alt = record.title; image.loading = 'lazy';
+  link.append(image);
+  const title = document.createElement('h3'); title.textContent = record.title;
+  const date = document.createElement('time'); date.dateTime = record.date; date.textContent = record.date;
+  const more = document.createElement('a'); more.className = 'more'; more.textContent = 'المزيد';
+  more.href = '/watch/' + record.id + '/'; more.target = '_blank'; more.rel = 'noopener';
+  const excerpt = document.createElement('p'); excerpt.className = 'excerpt';
+  const line = (record.desc || '').split('\n')[0];
+  excerpt.textContent = line.length > 140 ? line.slice(0, 139) + '…' : line;
+  card.append(link, title, date, excerpt, more);
+  return card;
+}
+async function searchGallery() {
+  const q = ++querySerial;
   const terms = normalize(searchInput.value.slice(0, 120)).slice(0, 120).trim().split(/\s+/).filter(Boolean);
   let count = 0;
-  for (const {card, text} of docs) {
-    const match = terms.every(term => text.includes(term));
-    card.hidden = !match;
-    if (match) count++;
+  if (isArchive && terms.length) {
+    searchStatus.hidden = false;
+    searchStatus.textContent = 'عم نبحث بالأرشيف…';
+    try {
+      if (!archiveIndex) {
+        const response = await fetch('/archive/index-data.json');
+        if (!response.ok) throw new Error('Archive missing');
+        archiveIndex = await response.json();
+      }
+      if (q !== querySerial) return;
+      const hits = archiveIndex.filter(row => /^[A-Za-z0-9_-]{11}$/.test(row.id) &&
+        terms.every(term => normalize(row.title + ' ' + row.desc).includes(term)));
+      grid.replaceChildren(...hits.map(resultCard));
+      count = hits.length;
+    } catch {
+      if (q !== querySerial) return;
+      grid.replaceChildren(...original);
+      searchStatus.textContent = 'البحث بالأرشيف مو متاح حالياً.';
+      return;
+    }
+  } else {
+    if (isArchive) grid.replaceChildren(...original);
+    for (const {card, text} of docs) {
+      const match = terms.every(term => text.includes(term));
+      card.hidden = !match;
+      if (match) count++;
+    }
   }
   searchStatus.hidden = !terms.length;
   searchStatus.textContent = count ? `عدد الفيديوهات المطابقة: ${count}` : 'ما في فيديوهات مطابقة.';
@@ -189,7 +240,7 @@ searchForm.hidden = false;
 """
 
 
-def build_html(vids):
+def build_html(vids, archive_path=None, previous=None, following=None):
     cards = []
     for v in vids:
         t = html.escape(v["title"])
@@ -199,13 +250,21 @@ def build_html(vids):
         description = html.escape(v["desc"])
         cards.append(f"""    <article class="card" data-description="{description}">
       <a class="thumb" href="{url}" target="_blank" rel="noopener">
-        <img src="thumbs/{v['id']}.jpg" alt="{t}" loading="lazy">
+        <img src="/thumbs/{v['id']}.jpg" alt="{t}" loading="lazy">
       </a>
       <h3>{t}</h3>
       <time datetime="{v['date']}">{v['date']}</time>
       <p class="excerpt">{ex}</p>
       <a class="more" href="{watch}" target="_blank" rel="noopener" aria-label="المزيد: {t} (تبويب جديد)">المزيد</a>
     </article>""")
+    is_home = archive_path is None
+    canonical = SITE + (archive_path or '/')
+    archive_nav = '<p><a href="/archive/">كل الفيديوهات</a></p>' if is_home else '<p><a href="/">الرجوع للمعرض</a></p>'
+    if previous:
+        archive_nav += f'<a href="{previous}">الصفحة السابقة</a> '
+    if following:
+        archive_nav += f'<a href="{following}">الصفحة التالية</a>'
+    search_help = '<p>البحث بيشمل كل فيديوهات الأرشيف.</p>'
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -213,7 +272,7 @@ def build_html(vids):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AiWebio | آي ويبيو — نصيحة تقنية كل يوم</title>
 <meta name="description" content="قناة AiWebio (آي ويبيو): نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم. تابعنا ع يوتيوب وتيك توك وإنستغرام.">
-<link rel="canonical" href="{SITE}/">
+<link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="AiWebio videos" href="{SITE}/feed.xml">
 <script type="application/ld+json">
 {{
@@ -243,7 +302,7 @@ def build_html(vids):
 <style>{CSS}</style>
 </head>
 <body>
-  <img class="logo" src="logo.png" alt="AiWebio logo">
+  <img class="logo" src="/logo.png" alt="AiWebio logo">
   <h1><span dir="ltr">AiWebio</span> <span class="ar">| آي ويبيو</span></h1>
   <p class="tagline">نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم، باختصار.</p>
   <nav class="links">
@@ -255,12 +314,14 @@ def build_html(vids):
   <section class="gallery">
     <form class="gallery-search" role="search" hidden>
       <label for="gallery-query">ابحث بالفيديوهات</label>
+      {search_help}
       <div class="search-row">
         <input type="search" id="gallery-query" maxlength="120" placeholder="مثلاً: LibreOffice" autocomplete="off">
         <button type="submit">بحث</button>
       </div>
       <p class="search-status" id="search-status" role="status" hidden></p>
     </form>
+    <nav class="archive-nav" aria-label="أرشيف الفيديوهات">{archive_nav}</nav>
     <div class="grid">
 {chr(10).join(cards)}
     </div>
@@ -371,8 +432,12 @@ def build_watch(v):
 '''
 
 
-def build_sitemap(vids):
-    urls = [SITE + '/'] + [watch_url(v) for v in vids]
+def archive_url(page):
+    return '/archive/' if page == 1 else f'/archive/{page}/'
+
+
+def build_sitemap(vids, page_count):
+    urls = [SITE + '/'] + [SITE + archive_url(i) for i in range(1, page_count + 1)] + [watch_url(v) for v in vids]
     entries = '\n'.join(f'  <url><loc>{u}</loc></url>' for u in urls)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -381,22 +446,75 @@ def build_sitemap(vids):
 '''
 
 
+ARCHIVE_SEED = json.loads('[\n  {\n    "id": "iH2NfCgVVf4",\n    "title": "ثغرة Zero-Click بأندرويد: حدّث جهازك الآن | آي ويبيو #Shorts",\n    "date": "2026-12-04",\n    "desc": "آي ويبيو 💡 تحديث أمني مهم لAndroid: ثغرة Zero-Click بمفكك الفيديو بتخلي كود خبيث يشتغل بدون ما تكبس شي. شيك مستوى التصحيح الأمني بجهازك وحدّث. وصلك التحديث؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.\\n\\n#آي_ويبيو #أمن_سيبراني #Android #ZeroClick #cybersecurity #Shorts"\n  },\n  {\n    "id": "IX7lCyjRK8w",\n    "title": "Hyv: مساعد ذكاء اصطناعي داخل واتساب | آي ويبيو #Shorts",\n    "date": "2026-12-03",\n    "desc": "آي ويبيو 💡 Hyv: مساعد ذكاء اصطناعي داخل واتساب وتليجرام، بالدعوة فقط هلأ. شو رأيك فيه؟ 👇 خبر تقني، ما جربناه. نشرح أدوات مجانية، مو من صنعنا. #آي_ويبيو #ذكاء_اصطناعي #Hyv #AI #أخبار_تقنية"\n  },\n  {\n    "id": "dygAwThhN1o",\n    "title": "٣ خطوات تحميك من برامج السرقة | آي ويبيو #Shorts",\n    "date": "2026-12-03",\n    "desc": "آي ويبيو 💡 ثلاث خطوات مجانية تحميك من برامج السرقة: مدير كلمات سر مثل Bitwarden، تحقق بخطوتين مع Passkey، وتحديث النظام مع تحميل البرامج من مصادرها الرسمية. أي خطوة بتطبقها اليوم؟ 👇 نشرح أدوات مجانية، مو من صنعنا. #آي_ويبيو #أمن_سيبراني #Passkey #Bitwarden #cybersecurity #Shorts"\n  },\n  {\n    "id": "KUJ5CYDCrpk",\n    "title": "VOLTA: برنامج سرقة بيستعين بالذكاء الاصطناعي | آي ويبيو #Shorts",\n    "date": "2026-12-02",\n    "desc": "آي ويبيو 💡 برنامج سرقة (VOLTA) بيستعين بالذكاء الاصطناعي ليرتب الحسابات الأغلى بعد السرقة، حسب تقرير Cisco Talos. أي حساب عندك الأهم؟ 👇 نشرح أدوات مجانية، مو من صنعنا. #آي_ويبيو #أمن_سيبراني #ذكاء_اصطناعي #cybersecurity #infostealer #Shorts"\n  },\n  {\n    "id": "6ePXLzi6jLI",\n    "title": "مهارة بتدور على مهارات: find-skills #Shorts",\n    "date": "2026-12-01",\n    "desc": "آي ويبيو 💡 مهارة مجانية اسمها find-skills بتدور لك على مهارات للذكاء الاصطناعي وبتثبّت الأنسب. انتبه: بعض المهارات فيها ثغرات، خلّي الذكاء الاصطناعي يفحصها قبل التثبيت. نشرح أدوات مجانية، مو من صنعنا.\\n\\n#آي_ويبيو #ذكاء_اصطناعي #AI #نصائح_تقنية #AgentSkills #Shorts\\n\\nتوضيح الأرقام من دراسة Snyk ToxicSkills (فبراير 2026، فحص 3,984 مهارة): 36.82% من المهارات فيها على الأقل مشكلة أمنية بدرجة غير حرجة، و13.40% فيها على الأقل مشكلة حرجة، و76 مهارة خبيثة مؤكدة."\n  },\n  {\n    "id": "2qMMsZVCxyc",\n    "title": "صورة حقيقية ولا مولّدة؟ #Shorts",\n    "date": "2026-11-30",\n    "desc": "آي ويبيو 💡 صورة صادمة؟ كبّرها، ابحث عنها بـ Google Lens، ودوّر على الخبر بمصدر موثوق قبل ما تشارك. نشرح أدوات مجانية، مو من صنعنا.\\n\\n#آي_ويبيو #ذكاء_اصطناعي #GoogleLens #صور_مزيفة #AI #نصائح_تقنية #Shorts"\n  },\n  {\n    "id": "lid4QgvFaGI",\n    "title": "التحقق بخطوتين: SMS ولا تطبيق؟ #Shorts",\n    "date": "2026-11-30",\n    "desc": "آي ويبيو 💡 التحقق بخطوتين برسالة SMS مو الأقوى. استخدم تطبيق مصادقة مثل Google Authenticator أو Passkey. شو بتستخدم إنت؟ 👇 نشرح أدوات مجانية، مو من صنعنا.\\n\\n#آي_ويبيو #أمن_سيبراني #التحقق_بخطوتين #Passkey #خصوصية #cybersecurity #2FA #Shorts"\n  },\n  {\n    "id": "JbR9R2gXgPQ",\n    "title": "هلوسة الذكاء الاصطناعي 🤖 #Shorts",\n    "date": "2026-11-29",\n    "desc": "آي ويبيو 💡 الذكاء الاصطناعي ممكن يخترع معلومات. اطلب المصدر، قارن الأجوبة، وتحقق من الأرقام. شو أغرب جواب غلط أخذته من ChatGPT أو Gemini؟ 👇\\n\\nنشرح أدوات مجانية، مو من صنعنا.\\n\\n#آي_ويبيو #ذكاء_اصطناعي #ChatGPT #Gemini #هلوسة #AI #نصائح_تقنية #Shorts"\n  },\n  {\n    "id": "beoRjDL-HIA",\n    "title": "قاعدة 3-2-1 للنسخ الاحتياطي 💾 #Shorts",\n    "date": "2026-11-29",\n    "desc": "آي ويبيو 💡 قاعدة 3-2-1: ثلاث نسخ، نوعين مختلفين، ونسخة برا البيت مثل Google Drive. وين بتحفظ صورك؟ 👇\\n\\nنشرح أدوات مجانية، مو من صنعنا.\\n\\n#آي_ويبيو #نسخ_احتياطي #GoogleDrive #خصوصية #نصائح_تقنية #backup #tech #Shorts"\n  },\n  {\n    "id": "aCNQJnP0mcs",\n    "title": "كود QR مزيف 🔐 #Shorts",\n    "date": "2026-11-29",\n    "desc": "آي ويبيو 💡 ملصق QR مزيف ممكن يودّيك على موقع احتيال. دقق بالرابط قبل ما تفتحه وافحصه بـ VirusTotal. شفت ملصق QR مشبوه قبل؟ 👇\\n\\nنشرح أدوات مجانية، مو من صنعنا.\\n\\n#آي_ويبيو #أمن_سيبراني #QR #احتيال #VirusTotal #cybersecurity #scam #Shorts"\n  },\n  {\n    "id": "SzigwFNDKb0",\n    "title": "لخّص ملف PDF بثواني 🔐 #Shorts",\n    "date": "2026-11-28",\n    "desc": "آي ويبيو 💡 Google NotebookLM مجاني: ارفع الملف واسأله وبيجاوبك مع المصدر. جربته؟ 👇\\n\\nنشرح أدوات مجانية، مو من صنعنا.\\n\\n#آي_ويبيو #ذكاء_اصطناعي #NotebookLM #Google #نصائح_تقنية #AI #productivity #Shorts"\n  },\n  {\n    "id": "12RO11T_5hE",\n    "title": "واي فاي المقهى 🔐 #Shorts",\n    "date": "2026-11-28",\n    "desc": "آي ويبيو 💡 3 قواعد للواي فاي العام: https، لا بنك، وVPN موثوق عند الحاجة. وين آخر مرة اتصلت بواي فاي عام؟ 👇\\n\\n#آي_ويبيو #واي_فاي #أمن_سيبراني #VPN #خصوصية #publicwifi #cybersecurity #Shorts"\n  },\n  {\n    "id": "ij-WwYU3Rio",\n    "title": "هل إيميلك مسرّب؟ 🔐 #Shorts",\n    "date": "2026-11-28",\n    "desc": "آي ويبيو 💡 افحص إيميلك مجاناً بموقع Have I Been Pwned، وإذا ظهر مسرّب غيّر كلمة السر فوراً. شو كانت النتيجة عندك؟ 👇\\n\\n#آي_ويبيو #اختراق #أمن_سيبراني #HaveIBeenPwned #خصوصية #cybersecurity #databreach #Shorts"\n  },\n  {\n    "id": "qWGEOJACOUY",\n    "title": "3 حيل للذكاء الاصطناعي 🔐 #Shorts",\n    "date": "2026-11-27",\n    "desc": "آي ويبيو 💡 3 حيل تخلي جوابات الذكاء الاصطناعي أدق بكثير مع Gemini وChatGPT. أي أداة بتستخدم؟ 👇\\n\\n#آي_ويبيو #ذكاء_اصطناعي #ChatGPT #Gemini #نصائح_تقنية #AI #prompts #Shorts"\n  },\n  {\n    "id": "TBWEpMvZKGg",\n    "title": "رسالة من البنك؟ 🔐 #Shorts",\n    "date": "2026-11-27",\n    "desc": "آي ويبيو 💡 3 علامات تكشف رسائل التصيد، وافحص الروابط المشبوهة بـ VirusTotal. وصلتك رسالة مشبوهة من قبل؟ 👇\\n\\n#آي_ويبيو #تصيد #احتيال #أمن_سيبراني #VirusTotal #phishing #scam #cybersecurity #Shorts"\n  },\n  {\n    "id": "VFVAdGXVOQQ",\n    "title": "كلمة سرك بخطر؟ 🔐 #Shorts",\n    "date": "2026-11-27",\n    "desc": "آي ويبيو 💡 كلمة سر واحدة لكل حساباتك = خطر! جرب Bitwarden (مجاني) وفعّل التحقق بخطوتين. أي خطوة بتطبقها اليوم؟ 👇\\n\\n#آي_ويبيو #أمن_سيبراني #كلمات_السر #Bitwarden #cybersecurity #passwords #Shorts"\n  }\n]\n')
+
+
+def stored_rows(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def merge_catalog(fresh):
+    catalog = {row['id']: dict(row, published=row['date']) for row in ARCHIVE_SEED}
+    for source in (os.environ.get('AIWEBIO_ARCHIVE_STATE', 'archive-state.json'),):
+        path = os.path.join(OUT, source)
+        for row in stored_rows(path):
+            if not re.fullmatch(r'[A-Za-z0-9_-]{11}', row['id']):
+                sys.exit('Invalid ID in public archive catalog')
+            day = datetime.fromisoformat(row['date']).date().isoformat()
+            row.setdefault('published', day)
+            catalog[row['id']] = row
+    exclusion = os.path.join(OUT, 'archive-exclude.txt')
+    blocked = set()
+    if os.path.isfile(exclusion):
+        with open(exclusion, encoding='utf-8') as f:
+            blocked = {line.strip() for line in f if line.strip() and not line.startswith('#')}
+    for row in fresh:
+        catalog[row['id']] = row
+    for identifier in blocked:
+        catalog.pop(identifier, None)
+    # Python sort is stable; put the latest feed's ordering first for equal dates.
+    feed_ids = [row['id'] for row in fresh if row['id'] in catalog]
+    ids = feed_ids + [identifier for identifier in catalog if identifier not in feed_ids]
+    return sorted((catalog[identifier] for identifier in ids), key=lambda row: row['date'], reverse=True)
+
+
 def main():
-    vids = fetch_videos()
-    if not vids:
-        sys.exit("no videos in feed; keeping existing site")
+    fresh = fetch_videos()
+    if not fresh:
+        sys.exit('no videos in feed; keeping existing site')
+    vids = merge_catalog(fresh)
     download_thumbs(vids)
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(build_html(vids))
-    open(os.path.join(OUT, "feed.xml"), "w", encoding="utf-8").write(build_feed(vids))
-    open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(ROBOTS)
-    open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(build_sitemap(vids))
+    root = os.path.join(OUT, 'archive')
+    os.makedirs(root, exist_ok=True)
+    # Crawlable archive pages show all cards across pages. Their search can reach the entire catalog.
+    size = 20
+    pages = (len(vids) + size - 1) // size
+    for page in range(1, pages + 1):
+        path = os.path.join(OUT, archive_url(page).strip('/'))
+        os.makedirs(path, exist_ok=True)
+        with open(os.path.join(path, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(build_html(vids[(page-1)*size:page*size], archive_url(page),
+                               archive_url(page-1) if page > 1 else None,
+                               archive_url(page+1) if page < pages else None))
+    with open(os.path.join(OUT, 'archive-state.json'), 'w', encoding='utf-8') as f:
+        json.dump(vids, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+    with open(os.path.join(root, 'index-data.json'), 'w', encoding='utf-8') as f:
+        json.dump(vids, f, ensure_ascii=False)
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(build_html(vids[:15]))
+    open(os.path.join(OUT, 'feed.xml'), 'w', encoding='utf-8').write(build_feed(vids[:15]))
+    open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(ROBOTS)
+    open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(build_sitemap(vids, pages))
     for v in vids:
-        folder = os.path.join(OUT, "watch", v["id"])
+        folder = os.path.join(OUT, 'watch', v['id'])
         os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(build_watch(v))
-    print(f"built site with {len(vids)} videos, latest {vids[0]['date']}")
+    print(f'built site with {len(vids)} videos, latest {vids[0]["date"]}')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
