@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>AiWebio | آي ويبيو</title>
+  <link>https://aiwebio.com/</link>
+  <atom:link href="https://aiwebio.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم، باختصار.</description>
+  <language>ar</language>
+  <item>
+    <title>كيف تصدّر PDF بـ LibreOffice Writer؟ | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/994QMxGrnIM</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/994QMxGrnIM</guid>
+    <pubDate>2026-12-10T12:00:00Z</pubDate>
+    <description><![CDATA[بدك تبعت ملف من دون ما يتغيّر تنسيقه؟ بـ LibreOffice Writer خلّي نسخة ODT عندك للتعديل، ومن File → Export As → Export as PDF صدّر النسخة اللي بدك تبعتها. افتح الـ PDF أول شي وشيّك الخطوط وترتيب الصفحات.
+تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #LibreOffice #LibreOfficeWriter #PDF #نصائح_تقنية]]></description>
+  </item>
+  <item>
+    <title>ثغرة Zero-Day بـ Exchange OWA: مو متأثر Exchange Online | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/HpyMnE6R8aU</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/HpyMnE6R8aU</guid>
+    <pubDate>2026-12-10T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 في ثغرة zero-day بـ Microsoft Exchange Server عليها هجمات فعلية. بتخص Outlook على الويب (OWA) ولسا ما نزل لها تحديث أمني. Exchange Online مو متأثر، وMicrosoft نشرت mitigation مؤقت. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #CyberSecurity #Exchange #Microsoft #أمن_المعلومات #نصائح_تقنية]]></description>
+  </item>
+  <item>
+    <title>تقرير جديد عن backdoor اسمه PhantomNet | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/jHNcH-qKhvA</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/jHNcH-qKhvA</guid>
+    <pubDate>2026-12-10T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 باحثين من Kaspersky نشروا تقرير عن backdoor اسمه PhantomNet، مربوط بباب خلفي تاني اسمه EAGERBEE وبحملة HelloNet اللي استهدفت مؤسسات بروسيا وبيلاروسيا. وطريقة الدخول الأولى لسا مجهولة. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #CyberSecurity #Malware #Backdoor #أمن_المعلومات #نصائح_تقنية]]></description>
+  </item>
+  <item>
+    <title>جربت لعبة تدرّبك على الـ phishing من Google Labs | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/1EYdmG-OkIM</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/1EYdmG-OkIM</guid>
+    <pubDate>2026-12-09T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 جربت أداة Google Labs الجديدة Pillowfort وطلعتلي لعبة تدرّبك تميّز الـ phishing بثواني. تجربة، ومتاحة بكم دولة حالياً. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم. #AiWebio #CyberSecurity #Phishing #Google #AI #أمن_المعلومات #نصائح_تقنية]]></description>
+  </item>
+  <item>
+    <title>وكيل AI بيقرا إيميلاتك ممكن يتخدع! | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/kMIPcFdMzWo</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/kMIPcFdMzWo</guid>
+    <pubDate>2026-12-09T12:00:00Z</pubDate>
+    <description><![CDATA[وكيل الذكاء الاصطناعي اللي بيقرا إيميلاتك ممكن يتخدع بإيميل واحد 🔐 هاد اسمو Prompt Injection. بمسابقة هجوم نظمتها Google، من 848 محاولة ضد وكيل بيقرا الإيميلات، 15% من الهجمات نجحت بدون حماية، وأقل من 1% لما انحطّ فلتر منفصل قبل التنفيذ. الدرس: الـ system prompt لحاله مو حماية. المصدر: Google Bug Hunters. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم. #AiWebio #CyberSecurity #AIAgents #PromptInjection #أمن_المعلومات #نصائح_تقنية]]></description>
+  </item>
+  <item>
+    <title>هل كسرت Claude تشفير الإنترنت فعلاً؟ | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/actzsndC914</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/actzsndC914</guid>
+    <pubDate>2026-12-09T12:00:00Z</pubDate>
+    <description><![CDATA[هل كسرت Claude تشفير الإنترنت فعلاً؟ 🔐 الجواب: لا. يوم 30 نوفمبر Anthropic نشرت 4 أبحاث رياضية نظرية عن التشفير المقاوم للكمبيوتر الكمي، وإشاعة إنو RSA انكسر كانت تكهنات ع السوشيال ميديا. وبـ 5 ديسمبر Anthropic و OpenAI قالتا إنهن لقوا نقاط ضعف بالرياضيات ورا بعض أنواع التشفير، بس مو خطر فوري، والانتقال للتشفير الجديد لازم يتسرّع قبل نص 2027. مقدمة الفيديو مولّدة بـ Google Flow.
+تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #CyberSecurity #Encryption #Claude #أمن_المعلومات #نصائح_تقنية]]></description>
+  </item>
+  <item>
+    <title>اختبار استرجاع النسخ الاحتياطية | AiWebio</title>
+    <link>https://www.youtube.com/shorts/lp6E0GASxf4</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/lp6E0GASxf4</guid>
+    <pubDate>2026-12-08T12:00:00Z</pubDate>
+    <description><![CDATA[عندك نسخة احتياطية؟ جرّبت ترجّع منها مرة؟ 🔁
+النسخة اللي ما انجرّبت مجرد أمل مو حماية. كل شهر اختار ملف عشوائي وارجّعو على جهاز تاني، وتأكد إنو بيفتح، وجرّب مرة تسترجع مجلد كامل.
+تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #Backup #CyberSecurity #أمن_المعلومات #نصائح_تقنية]]></description>
+  </item>
+  <item>
+    <title>Nemotron 3 Ultra مجاناً مع OpenCode | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/coIquIY7T60</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/coIquIY7T60</guid>
+    <pubDate>2026-12-07T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 Nemotron 3 Ultra: موديل مفتوح الأوزان من NVIDIA بذاكرة مليون توكن، وبتجربه بمفتاح مجاني مع OpenCode. كودك بيروح لسيرفرات NVIDIA، فلا تحط أسرار، وحدود التجربة المجانية ممكن تتغير. جربته؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+
+#AiWebio #NVIDIA #OpenCode #AI #برمجة #Shorts]]></description>
+  </item>
+  <item>
+    <title>وصل جهاز بيشغّل نماذج AI ضخمة محلياً بدون سحابة! 💻 #Shorts</title>
+    <link>https://www.youtube.com/shorts/uC9-C0DCIGs</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/uC9-C0DCIGs</guid>
+    <pubDate>2026-12-07T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 AMD Ryzen AI Halo: ميني PC بـ 128 جيجا ذاكرة موحدة بيشغّل نماذج AI لحد 200 مليار معامل محلياً بدون سحابة. السعر 3999 دولار وحصري بأميركا حالياً. رأيك بفكرة الـ AI المحلي؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+
+#آي_ويبيو #AMD #ذكاء_اصطناعي #RyzenAIHalo #تقنية #AI #Shorts]]></description>
+  </item>
+  <item>
+    <title>نموذج AI انشالت منو الحماية بعد أيام من نزوله! 🔐 #Shorts</title>
+    <link>https://www.youtube.com/shorts/ee9_xVC42SA</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/ee9_xVC42SA</guid>
+    <pubDate>2026-12-07T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 بعد أيام من نزول نموذج Amazon Ergo مفتوح الأوزان، طلعت نسخة Ergo-Uncensored بتعديل 39 tensor فقط بتقنية abliteration. الدرس: "أمان" النماذج المفتوحة طبقة سطحية قابلة للتعديل. شو رأيك بمستقبل النماذج المفتوحة؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+
+#آي_ويبيو #ذكاء_اصطناعي #AmazonErgo #abliteration #AI #أمن_سيبراني #Shorts]]></description>
+  </item>
+  <item>
+    <title>SIEM vs EDR vs XDR</title>
+    <link>https://www.youtube.com/shorts/I6YEZRaf1YI</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/I6YEZRaf1YI</guid>
+    <pubDate>2026-12-05T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 فاتورة مزيفة وصلت لموظفة: الـ EDR عزل الجهاز، الـ SIEM جمع السجلات، والـ XDR ركب القصة كلها بخطة زمنية وحدة. هيك بتتكامل أدوات الحماية. عرفت الفرق بيناتن؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+#SIEM #EDR #XDR #Wazuh #cybersecurity]]></description>
+  </item>
+  <item>
+    <title>حسابك Google مفتوح بأجهزة نسيتها | آي ويبيو</title>
+    <link>https://www.youtube.com/shorts/K8PuswhasHw</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/K8PuswhasHw</guid>
+    <pubDate>2026-12-05T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 حسابك Google ممكن يكون مفتوح بأجهزة نسيتها. هيك بتشوفها وبتسجل خروج منها بدقيقة. كم جهاز لقيت؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #Google #خصوصية #نصائح_تقنية #cybersecurity]]></description>
+  </item>
+  <item>
+    <title>افحص الرابط المشبوه بـ urlscan.io قبل ما تفتحه | آي ويبيو</title>
+    <link>https://www.youtube.com/shorts/WDPvyHVaVe4</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/WDPvyHVaVe4</guid>
+    <pubDate>2026-12-05T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 وصلك رابط مشبوه؟ افحصه بـ urlscan.io قبل ما تفتحه، مجاناً وبدون ما تخاطر. أي رسالة وصلتك مؤخراً؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #فيشينغ #phishing #خصوصية #cybersecurity]]></description>
+  </item>
+  <item>
+    <title>الـ Passkey بتغنيك عن كلمة السر | آي ويبيو</title>
+    <link>https://www.youtube.com/shorts/1ypCnSrwAFc</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/1ypCnSrwAFc</guid>
+    <pubDate>2026-12-04T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 الـ Passkey بتغنيك عن كلمة السر: بصمة أو وجه وما في شي ينسرق. جربتها؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #Passkeys #Google #خصوصية #cybersecurity]]></description>
+  </item>
+  <item>
+    <title>إعداد خصوصية مخفي في حساب Google | آي ويبيو #Shorts</title>
+    <link>https://www.youtube.com/shorts/ikuDqWTmjjY</link>
+    <guid isPermaLink="true">https://www.youtube.com/shorts/ikuDqWTmjjY</guid>
+    <pubDate>2026-12-04T12:00:00Z</pubDate>
+    <description><![CDATA[آي ويبيو 💡 إعداد خصوصية في حسابك على Google ممكن ما تعرف فيه: حفظ النشاط. حدد مدة الحذف التلقائي بدقيقة وحدة. جربتها؟ 👇 نشرح أدوات مجانية، مو من صنعنا. #آي_ويبيو #خصوصية #Google #أمن_سيبراني #cybersecurity #Shorts]]></description>
+  </item>
+</channel>
+</rss>

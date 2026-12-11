@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AiWebio | آي ويبيو — نصيحة تقنية كل يوم</title>
+<meta name="description" content="قناة AiWebio (آي ويبيو): نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم. تابعنا ع يوتيوب وتيك توك وإنستغرام.">
+<link rel="canonical" href="https://aiwebio.com/">
+<link rel="alternate" type="application/rss+xml" title="AiWebio videos" href="https://aiwebio.com/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AiWebio",
+  "alternateName": "آي ويبيو",
+  "url": "https://aiwebio.com/",
+  "logo": "https://aiwebio.com/logo.png",
+  "description": "نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم.",
+  "sameAs": [
+    "https://www.youtube.com/@aiwebio",
+    "https://www.tiktok.com/@aiwebio",
+    "https://www.instagram.com/aiwebio_ar"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "AiWebio",
+  "alternateName": "آي ويبيو",
+  "url": "https://aiwebio.com/"
+}
+</script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(1200px 800px at 50% -10%, #1b3a52 0%, #0e1f30 55%, #0a1725 100%);
+    color:#f4f1e6; min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:48px 24px;
+  }
+  .logo { width:120px; height:120px; border-radius:28px; box-shadow:0 8px 40px rgba(127,231,234,.25); margin-bottom:28px; }
+  h1 { font-size:44px; color:#7fe7ea; margin-bottom:6px; letter-spacing:.5px; white-space:nowrap; }
+  h1 .ar { white-space:nowrap; color:#fff5d7; font-weight:600; }
+  .tagline { font-size:24px; line-height:1.9; color:#f4f1e6; max-width:620px; margin-bottom:40px; }
+  .links { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; }
+  .links a {
+    display:inline-block; min-width:190px; padding:16px 26px; border-radius:16px;
+    background:rgba(15,40,58,.85); border:1.5px solid rgba(112,204,211,.55);
+    color:#a4fbf9; text-decoration:none; font-size:20px; transition:.2s;
+  }
+  .links a small { display:block; color:#fff5d7; font-size:15px; margin-top:4px; direction:ltr; }
+  .links a:hover { background:rgba(24,60,84,.95); transform:translateY(-2px); }
+  footer { margin-top:56px; font-size:14px; color:#7d93a5; direction:ltr; }
+
+  .gallery { width:100%; max-width:1080px; margin-top:56px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .card { background:rgba(15,40,58,.85); border:1.5px solid rgba(112,204,211,.4); border-radius:18px; padding:14px; text-align:right; }
+  .card .thumb img { width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:12px; display:block; }
+  .card h3 { font-size:18px; color:#fff5d7; margin:12px 0 4px; line-height:1.6; }
+  .card time { font-size:13px; color:#7d93a5; direction:ltr; display:inline-block; }
+  .card .excerpt { font-size:15px; color:#c9d6e2; line-height:1.8; margin-top:8px; }
+  .card .more { background:none; border:none; color:#7fe7ea; cursor:pointer; font-size:14px; font-family:inherit; margin-top:6px; padding:0; }
+  .card .more:hover { text-decoration:underline; }
+  .fulldesc { display:none; }
+
+  .overlay { position:fixed; inset:0; background:rgba(4,12,20,.72); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+  .overlay.open { display:flex; }
+  .panel { background:#0f283a; border:1.5px solid rgba(112,204,211,.6); border-radius:16px; max-width:560px; width:100%; max-height:80vh; overflow-y:auto; padding:22px 24px; text-align:right; position:relative; }
+  .panel h4 { color:#fff5d7; font-size:18px; line-height:1.6; margin-bottom:10px; padding-left:34px; }
+  .panel .pbody { color:#d7e3ee; font-size:15px; line-height:1.9; white-space:pre-wrap; }
+  .panel .pdate { color:#7d93a5; font-size:13px; direction:ltr; display:block; margin-top:12px; text-align:left; }
+  .panel .plink { color:#7fe7ea; font-size:14px; display:inline-block; margin-top:10px; }
+  .panel .x { position:absolute; top:10px; left:12px; background:none; border:none; color:#7fe7ea; font-size:24px; cursor:pointer; line-height:1; padding:4px 6px; }
+
+  @media (max-width:760px){
+    .grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
+    h1{ font-size:29px; letter-spacing:0; }
+    .tagline{ font-size:19px; margin-bottom:28px; }
+    .card{ padding:10px; border-radius:14px; }
+    .card h3{ font-size:14px; }
+    .card .excerpt{ font-size:13px; }
+    .card .more{ font-size:13px; }
+    .logo{ width:96px; height:96px; margin-bottom:20px; }
+  }
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ItemList", "name": "فيديوهات AiWebio", "itemListElement": [{"@type": "VideoObject", "name": "كيف تصدّر PDF بـ LibreOffice Writer؟ | آي ويبيو #Shorts", "description": "بدك تبعت ملف من دون ما يتغيّر تنسيقه؟ بـ LibreOffice Writer خلّي نسخة ODT عندك للتعديل، ومن File → Export As → Export as PDF صدّر النسخة اللي بدك تبعتها. افتح الـ PDF أول شي وشيّك الخطوط وترتيب الصفحات.\nتابع قناة AiWebio لنصايح تقنية كل يوم.\n#AiWebio #LibreOffice #LibreOfficeWriter #PDF #نصائح_تقنية", "thumbnailUrl": "https://i.ytimg.com/vi/994QMxGrnIM/oar2.jpg", "uploadDate": "2026-12-10", "url": "https://www.youtube.com/shorts/994QMxGrnIM", "embedUrl": "https://www.youtube.com/embed/994QMxGrnIM"}, {"@type": "VideoObject", "name": "ثغرة Zero-Day بـ Exchange OWA: مو متأثر Exchange Online | آي ويبيو #Shorts", "description": "آي ويبيو 💡 في ثغرة zero-day بـ Microsoft Exchange Server عليها هجمات فعلية. بتخص Outlook على الويب (OWA) ولسا ما نزل لها تحديث أمني. Exchange Online مو متأثر، وMicrosoft نشرت mitigation مؤقت. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم.\n#AiWebio #CyberSecurity #Exchange #Microsoft #أمن_المعلومات #نصائح_تقنية", "thumbnailUrl": "https://i.ytimg.com/vi/HpyMnE6R8aU/oar2.jpg", "uploadDate": "2026-12-10", "url": "https://www.youtube.com/shorts/HpyMnE6R8aU", "embedUrl": "https://www.youtube.com/embed/HpyMnE6R8aU"}, {"@type": "VideoObject", "name": "تقرير جديد عن backdoor اسمه PhantomNet | آي ويبيو #Shorts", "description": "آي ويبيو 💡 باحثين من Kaspersky نشروا تقرير عن backdoor اسمه PhantomNet، مربوط بباب خلفي تاني اسمه EAGERBEE وبحملة HelloNet اللي استهدفت مؤسسات بروسيا وبيلاروسيا. وطريقة الدخول الأولى لسا مجهولة. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم.\n#AiWebio #CyberSecurity #Malware #Backdoor #أمن_المعلومات #نصائح_تقنية", "thumbnailUrl": "https://i.ytimg.com/vi/jHNcH-qKhvA/oar2.jpg", "uploadDate": "2026-12-10", "url": "https://www.youtube.com/shorts/jHNcH-qKhvA", "embedUrl": "https://www.youtube.com/embed/jHNcH-qKhvA"}, {"@type": "VideoObject", "name": "جربت لعبة تدرّبك على الـ phishing من Google Labs | آي ويبيو #Shorts", "description": "آي ويبيو 💡 جربت أداة Google Labs الجديدة Pillowfort وطلعتلي لعبة تدرّبك تميّز الـ phishing بثواني. تجربة، ومتاحة بكم دولة حالياً. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم. #AiWebio #CyberSecurity #Phishing #Google #AI #أمن_المعلومات #نصائح_تقنية", "thumbnailUrl": "https://i.ytimg.com/vi/1EYdmG-OkIM/oar2.jpg", "uploadDate": "2026-12-09", "url": "https://www.youtube.com/shorts/1EYdmG-OkIM", "embedUrl": "https://www.youtube.com/embed/1EYdmG-OkIM"}, {"@type": "VideoObject", "name": "وكيل AI بيقرا إيميلاتك ممكن يتخدع! | آي ويبيو #Shorts", "description": "وكيل الذكاء الاصطناعي اللي بيقرا إيميلاتك ممكن يتخدع بإيميل واحد 🔐 هاد اسمو Prompt Injection. بمسابقة هجوم نظمتها Google، من 848 محاولة ضد وكيل بيقرا الإيميلات، 15% من الهجمات نجحت بدون حماية، وأقل من 1% لما انحطّ فلتر منفصل قبل التنفيذ. الدرس: الـ system prompt لحاله مو حماية. المصدر: Google Bug Hunters. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم. #AiWebio #CyberSecurity #AIAgents #PromptInjection #أمن_المعلومات #نصائح_تقنية", "thumbnailUrl": "https://i.ytimg.com/vi/kMIPcFdMzWo/oar2.jpg", "uploadDate": "2026-12-09", "url": "https://www.youtube.com/shorts/kMIPcFdMzWo", "embedUrl": "https://www.youtube.com/embed/kMIPcFdMzWo"}, {"@type": "VideoObject", "name": "هل كسرت Claude تشفير الإنترنت فعلاً؟ | آي ويبيو #Shorts", "description": "هل كسرت Claude تشفير الإنترنت فعلاً؟ 🔐 الجواب: لا. يوم 30 نوفمبر Anthropic نشرت 4 أبحاث رياضية نظرية عن التشفير المقاوم للكمبيوتر الكمي، وإشاعة إنو RSA انكسر كانت تكهنات ع السوشيال ميديا. وبـ 5 ديسمبر Anthropic و OpenAI قالتا إنهن لقوا نقاط ضعف بالرياضيات ورا بعض أنواع التشفير، بس مو خطر فوري، والانتقال للتشفير الجديد لازم يتسرّع قبل نص 2027. مقدمة الفيديو مولّدة بـ Google Flow.\nتابع قناة AiWebio لنصايح تقنية كل يوم.\n#AiWebio #CyberSecurity #Encryption #Claude #أمن_المعلومات #نصائح_تقنية", "thumbnailUrl": "https://i.ytimg.com/vi/actzsndC914/oar2.jpg", "uploadDate": "2026-12-09", "url": "https://www.youtube.com/shorts/actzsndC914", "embedUrl": "https://www.youtube.com/embed/actzsndC914"}, {"@type": "VideoObject", "name": "اختبار استرجاع النسخ الاحتياطية | AiWebio", "description": "عندك نسخة احتياطية؟ جرّبت ترجّع منها مرة؟ 🔁\nالنسخة اللي ما انجرّبت مجرد أمل مو حماية. كل شهر اختار ملف عشوائي وارجّعو على جهاز تاني، وتأكد إنو بيفتح، وجرّب مرة تسترجع مجلد كامل.\nتابع قناة AiWebio لنصايح تقنية كل يوم.\n#AiWebio #Backup #CyberSecurity #أمن_المعلومات #نصائح_تقنية", "thumbnailUrl": "https://i.ytimg.com/vi/lp6E0GASxf4/oar2.jpg", "uploadDate": "2026-12-08", "url": "https://www.youtube.com/shorts/lp6E0GASxf4", "embedUrl": "https://www.youtube.com/embed/lp6E0GASxf4"}, {"@type": "VideoObject", "name": "Nemotron 3 Ultra مجاناً مع OpenCode | آي ويبيو #Shorts", "description": "آي ويبيو 💡 Nemotron 3 Ultra: موديل مفتوح الأوزان من NVIDIA بذاكرة مليون توكن، وبتجربه بمفتاح مجاني مع OpenCode. كودك بيروح لسيرفرات NVIDIA، فلا تحط أسرار، وحدود التجربة المجانية ممكن تتغير. جربته؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.\n\n#AiWebio #NVIDIA #OpenCode #AI #برمجة #Shorts", "thumbnailUrl": "https://i.ytimg.com/vi/coIquIY7T60/oar2.jpg", "uploadDate": "2026-12-07", "url": "https://www.youtube.com/shorts/coIquIY7T60", "embedUrl": "https://www.youtube.com/embed/coIquIY7T60"}, {"@type": "VideoObject", "name": "وصل جهاز بيشغّل نماذج AI ضخمة محلياً بدون سحابة! 💻 #Shorts", "description": "آي ويبيو 💡 AMD Ryzen AI Halo: ميني PC بـ 128 جيجا ذاكرة موحدة بيشغّل نماذج AI لحد 200 مليار معامل محلياً بدون سحابة. السعر 3999 دولار وحصري بأميركا حالياً. رأيك بفكرة الـ AI المحلي؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.\n\n#آي_ويبيو #AMD #ذكاء_اصطناعي #RyzenAIHalo #تقنية #AI #Shorts", "thumbnailUrl": "https://i.ytimg.com/vi/uC9-C0DCIGs/oar2.jpg", "uploadDate": "2026-12-07", "url": "https://www.youtube.com/shorts/uC9-C0DCIGs", "embedUrl": "https://www.youtube.com/embed/uC9-C0DCIGs"}, {"@type": "VideoObject", "name": "نموذج AI انشالت منو الحماية بعد أيام من نزوله! 🔐 #Shorts", "description": "آي ويبيو 💡 بعد أيام من نزول نموذج Amazon Ergo مفتوح الأوزان، طلعت نسخة Ergo-Uncensored بتعديل 39 tensor فقط بتقنية abliteration. الدرس: \"أمان\" النماذج المفتوحة طبقة سطحية قابلة للتعديل. شو رأيك بمستقبل النماذج المفتوحة؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.\n\n#آي_ويبيو #ذكاء_اصطناعي #AmazonErgo #abliteration #AI #أمن_سيبراني #Shorts", "thumbnailUrl": "https://i.ytimg.com/vi/ee9_xVC42SA/oar2.jpg", "uploadDate": "2026-12-07", "url": "https://www.youtube.com/shorts/ee9_xVC42SA", "embedUrl": "https://www.youtube.com/embed/ee9_xVC42SA"}, {"@type": "VideoObject", "name": "SIEM vs EDR vs XDR", "description": "آي ويبيو 💡 فاتورة مزيفة وصلت لموظفة: الـ EDR عزل الجهاز، الـ SIEM جمع السجلات، والـ XDR ركب القصة كلها بخطة زمنية وحدة. هيك بتتكامل أدوات الحماية. عرفت الفرق بيناتن؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.\n#SIEM #EDR #XDR #Wazuh #cybersecurity", "thumbnailUrl": "https://i.ytimg.com/vi/I6YEZRaf1YI/oar2.jpg", "uploadDate": "2026-12-05", "url": "https://www.youtube.com/shorts/I6YEZRaf1YI", "embedUrl": "https://www.youtube.com/embed/I6YEZRaf1YI"}, {"@type": "VideoObject", "name": "حسابك Google مفتوح بأجهزة نسيتها | آي ويبيو", "description": "آي ويبيو 💡 حسابك Google ممكن يكون مفتوح بأجهزة نسيتها. هيك بتشوفها وبتسجل خروج منها بدقيقة. كم جهاز لقيت؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #Google #خصوصية #نصائح_تقنية #cybersecurity", "thumbnailUrl": "https://i.ytimg.com/vi/K8PuswhasHw/oar2.jpg", "uploadDate": "2026-12-05", "url": "https://www.youtube.com/shorts/K8PuswhasHw", "embedUrl": "https://www.youtube.com/embed/K8PuswhasHw"}, {"@type": "VideoObject", "name": "افحص الرابط المشبوه بـ urlscan.io قبل ما تفتحه | آي ويبيو", "description": "آي ويبيو 💡 وصلك رابط مشبوه؟ افحصه بـ urlscan.io قبل ما تفتحه، مجاناً وبدون ما تخاطر. أي رسالة وصلتك مؤخراً؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #فيشينغ #phishing #خصوصية #cybersecurity", "thumbnailUrl": "https://i.ytimg.com/vi/WDPvyHVaVe4/oar2.jpg", "uploadDate": "2026-12-05", "url": "https://www.youtube.com/shorts/WDPvyHVaVe4", "embedUrl": "https://www.youtube.com/embed/WDPvyHVaVe4"}, {"@type": "VideoObject", "name": "الـ Passkey بتغنيك عن كلمة السر | آي ويبيو", "description": "آي ويبيو 💡 الـ Passkey بتغنيك عن كلمة السر: بصمة أو وجه وما في شي ينسرق. جربتها؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #Passkeys #Google #خصوصية #cybersecurity", "thumbnailUrl": "https://i.ytimg.com/vi/1ypCnSrwAFc/oar2.jpg", "uploadDate": "2026-12-04", "url": "https://www.youtube.com/shorts/1ypCnSrwAFc", "embedUrl": "https://www.youtube.com/embed/1ypCnSrwAFc"}, {"@type": "VideoObject", "name": "إعداد خصوصية مخفي في حساب Google | آي ويبيو #Shorts", "description": "آي ويبيو 💡 إعداد خصوصية في حسابك على Google ممكن ما تعرف فيه: حفظ النشاط. حدد مدة الحذف التلقائي بدقيقة وحدة. جربتها؟ 👇 نشرح أدوات مجانية، مو من صنعنا. #آي_ويبيو #خصوصية #Google #أمن_سيبراني #cybersecurity #Shorts", "thumbnailUrl": "https://i.ytimg.com/vi/ikuDqWTmjjY/oar2.jpg", "uploadDate": "2026-12-04", "url": "https://www.youtube.com/shorts/ikuDqWTmjjY", "embedUrl": "https://www.youtube.com/embed/ikuDqWTmjjY"}]}
+</script>
+</head>
+<body>
+  <img class="logo" src="logo.png" alt="AiWebio logo">
+  <h1><span dir="ltr">AiWebio</span> <span class="ar">| آي ويبيو</span></h1>
+  <p class="tagline">نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم، باختصار.</p>
+  <nav class="links">
+    <a href="https://www.youtube.com/@aiwebio">يوتيوب<small>@aiwebio</small></a>
+    <a href="https://www.tiktok.com/@aiwebio">تيك توك<small>@aiwebio</small></a>
+    <a href="https://www.instagram.com/aiwebio_ar">إنستغرام<small>@aiwebio_ar</small></a>
+  </nav>
+
+  <section class="gallery">
+    <div class="grid">
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/994QMxGrnIM" target="_blank" rel="noopener">
+        <img src="thumbs/994QMxGrnIM.jpg" alt="كيف تصدّر PDF بـ LibreOffice Writer؟ | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>كيف تصدّر PDF بـ LibreOffice Writer؟ | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-10">2026-12-10</time>
+      <p class="excerpt">بدك تبعت ملف من دون ما يتغيّر تنسيقه؟</p>
+      <button class="more" onclick="openDesc('994QMxGrnIM')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/HpyMnE6R8aU" target="_blank" rel="noopener">
+        <img src="thumbs/HpyMnE6R8aU.jpg" alt="ثغرة Zero-Day بـ Exchange OWA: مو متأثر Exchange Online | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>ثغرة Zero-Day بـ Exchange OWA: مو متأثر Exchange Online | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-10">2026-12-10</time>
+      <p class="excerpt">آي ويبيو 💡 في ثغرة zero-day بـ Microsoft Exchange Server عليها هجمات فعلية.</p>
+      <button class="more" onclick="openDesc('HpyMnE6R8aU')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/jHNcH-qKhvA" target="_blank" rel="noopener">
+        <img src="thumbs/jHNcH-qKhvA.jpg" alt="تقرير جديد عن backdoor اسمه PhantomNet | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>تقرير جديد عن backdoor اسمه PhantomNet | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-10">2026-12-10</time>
+      <p class="excerpt">آي ويبيو 💡 باحثين من Kaspersky نشروا تقرير عن backdoor اسمه PhantomNet، مربوط بباب خلفي تاني اسمه EAGERBEE وبحملة HelloNet اللي استهدفت مؤس…</p>
+      <button class="more" onclick="openDesc('jHNcH-qKhvA')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/1EYdmG-OkIM" target="_blank" rel="noopener">
+        <img src="thumbs/1EYdmG-OkIM.jpg" alt="جربت لعبة تدرّبك على الـ phishing من Google Labs | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>جربت لعبة تدرّبك على الـ phishing من Google Labs | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-09">2026-12-09</time>
+      <p class="excerpt">آي ويبيو 💡 جربت أداة Google Labs الجديدة Pillowfort وطلعتلي لعبة تدرّبك تميّز الـ phishing بثواني.</p>
+      <button class="more" onclick="openDesc('1EYdmG-OkIM')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/kMIPcFdMzWo" target="_blank" rel="noopener">
+        <img src="thumbs/kMIPcFdMzWo.jpg" alt="وكيل AI بيقرا إيميلاتك ممكن يتخدع! | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>وكيل AI بيقرا إيميلاتك ممكن يتخدع! | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-09">2026-12-09</time>
+      <p class="excerpt">وكيل الذكاء الاصطناعي اللي بيقرا إيميلاتك ممكن يتخدع بإيميل واحد 🔐 هاد اسمو Prompt Injection.</p>
+      <button class="more" onclick="openDesc('kMIPcFdMzWo')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/actzsndC914" target="_blank" rel="noopener">
+        <img src="thumbs/actzsndC914.jpg" alt="هل كسرت Claude تشفير الإنترنت فعلاً؟ | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>هل كسرت Claude تشفير الإنترنت فعلاً؟ | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-09">2026-12-09</time>
+      <p class="excerpt">هل كسرت Claude تشفير الإنترنت فعلاً؟</p>
+      <button class="more" onclick="openDesc('actzsndC914')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/lp6E0GASxf4" target="_blank" rel="noopener">
+        <img src="thumbs/lp6E0GASxf4.jpg" alt="اختبار استرجاع النسخ الاحتياطية | AiWebio" loading="lazy">
+      </a>
+      <h3>اختبار استرجاع النسخ الاحتياطية | AiWebio</h3>
+      <time datetime="2026-12-08">2026-12-08</time>
+      <p class="excerpt">عندك نسخة احتياطية؟ جرّبت ترجّع منها مرة؟ 🔁</p>
+      <button class="more" onclick="openDesc('lp6E0GASxf4')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/coIquIY7T60" target="_blank" rel="noopener">
+        <img src="thumbs/coIquIY7T60.jpg" alt="Nemotron 3 Ultra مجاناً مع OpenCode | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>Nemotron 3 Ultra مجاناً مع OpenCode | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-07">2026-12-07</time>
+      <p class="excerpt">آي ويبيو 💡 Nemotron 3 Ultra: موديل مفتوح الأوزان من NVIDIA بذاكرة مليون توكن، وبتجربه بمفتاح مجاني مع OpenCode.</p>
+      <button class="more" onclick="openDesc('coIquIY7T60')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/uC9-C0DCIGs" target="_blank" rel="noopener">
+        <img src="thumbs/uC9-C0DCIGs.jpg" alt="وصل جهاز بيشغّل نماذج AI ضخمة محلياً بدون سحابة! 💻 #Shorts" loading="lazy">
+      </a>
+      <h3>وصل جهاز بيشغّل نماذج AI ضخمة محلياً بدون سحابة! 💻 #Shorts</h3>
+      <time datetime="2026-12-07">2026-12-07</time>
+      <p class="excerpt">آي ويبيو 💡 AMD Ryzen AI Halo: ميني PC بـ 128 جيجا ذاكرة موحدة بيشغّل نماذج AI لحد 200 مليار معامل محلياً بدون سحابة.</p>
+      <button class="more" onclick="openDesc('uC9-C0DCIGs')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/ee9_xVC42SA" target="_blank" rel="noopener">
+        <img src="thumbs/ee9_xVC42SA.jpg" alt="نموذج AI انشالت منو الحماية بعد أيام من نزوله! 🔐 #Shorts" loading="lazy">
+      </a>
+      <h3>نموذج AI انشالت منو الحماية بعد أيام من نزوله! 🔐 #Shorts</h3>
+      <time datetime="2026-12-07">2026-12-07</time>
+      <p class="excerpt">آي ويبيو 💡 بعد أيام من نزول نموذج Amazon Ergo مفتوح الأوزان، طلعت نسخة Ergo-Uncensored بتعديل 39 tensor فقط بتقنية abliteration.</p>
+      <button class="more" onclick="openDesc('ee9_xVC42SA')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/I6YEZRaf1YI" target="_blank" rel="noopener">
+        <img src="thumbs/I6YEZRaf1YI.jpg" alt="SIEM vs EDR vs XDR" loading="lazy">
+      </a>
+      <h3>SIEM vs EDR vs XDR</h3>
+      <time datetime="2026-12-05">2026-12-05</time>
+      <p class="excerpt">آي ويبيو 💡 فاتورة مزيفة وصلت لموظفة: الـ EDR عزل الجهاز، الـ SIEM جمع السجلات، والـ XDR ركب القصة كلها بخطة زمنية وحدة.</p>
+      <button class="more" onclick="openDesc('I6YEZRaf1YI')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/K8PuswhasHw" target="_blank" rel="noopener">
+        <img src="thumbs/K8PuswhasHw.jpg" alt="حسابك Google مفتوح بأجهزة نسيتها | آي ويبيو" loading="lazy">
+      </a>
+      <h3>حسابك Google مفتوح بأجهزة نسيتها | آي ويبيو</h3>
+      <time datetime="2026-12-05">2026-12-05</time>
+      <p class="excerpt">آي ويبيو 💡 حسابك Google ممكن يكون مفتوح بأجهزة نسيتها.</p>
+      <button class="more" onclick="openDesc('K8PuswhasHw')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/WDPvyHVaVe4" target="_blank" rel="noopener">
+        <img src="thumbs/WDPvyHVaVe4.jpg" alt="افحص الرابط المشبوه بـ urlscan.io قبل ما تفتحه | آي ويبيو" loading="lazy">
+      </a>
+      <h3>افحص الرابط المشبوه بـ urlscan.io قبل ما تفتحه | آي ويبيو</h3>
+      <time datetime="2026-12-05">2026-12-05</time>
+      <p class="excerpt">آي ويبيو 💡 وصلك رابط مشبوه؟ افحصه بـ urlscan.io قبل ما تفتحه، مجاناً وبدون ما تخاطر. أي رسالة وصلتك مؤخراً؟ 👇 اشترك بالقناة لتوصلك نصيحة جد…</p>
+      <button class="more" onclick="openDesc('WDPvyHVaVe4')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/1ypCnSrwAFc" target="_blank" rel="noopener">
+        <img src="thumbs/1ypCnSrwAFc.jpg" alt="الـ Passkey بتغنيك عن كلمة السر | آي ويبيو" loading="lazy">
+      </a>
+      <h3>الـ Passkey بتغنيك عن كلمة السر | آي ويبيو</h3>
+      <time datetime="2026-12-04">2026-12-04</time>
+      <p class="excerpt">آي ويبيو 💡 الـ Passkey بتغنيك عن كلمة السر: بصمة أو وجه وما في شي ينسرق.</p>
+      <button class="more" onclick="openDesc('1ypCnSrwAFc')">المزيد</button>
+    </article>
+    <article class="card">
+      <a class="thumb" href="https://www.youtube.com/shorts/ikuDqWTmjjY" target="_blank" rel="noopener">
+        <img src="thumbs/ikuDqWTmjjY.jpg" alt="إعداد خصوصية مخفي في حساب Google | آي ويبيو #Shorts" loading="lazy">
+      </a>
+      <h3>إعداد خصوصية مخفي في حساب Google | آي ويبيو #Shorts</h3>
+      <time datetime="2026-12-04">2026-12-04</time>
+      <p class="excerpt">آي ويبيو 💡 إعداد خصوصية في حسابك على Google ممكن ما تعرف فيه: حفظ النشاط.</p>
+      <button class="more" onclick="openDesc('ikuDqWTmjjY')">المزيد</button>
+    </article>
+    </div>
+  </section>
+
+  <div class="fulldesc" id="fd-994QMxGrnIM" data-title="كيف تصدّر PDF بـ LibreOffice Writer؟ | آي ويبيو #Shorts" data-date="2026-12-10" data-url="https://www.youtube.com/shorts/994QMxGrnIM">بدك تبعت ملف من دون ما يتغيّر تنسيقه؟ بـ LibreOffice Writer خلّي نسخة ODT عندك للتعديل، ومن File → Export As → Export as PDF صدّر النسخة اللي بدك تبعتها. افتح الـ PDF أول شي وشيّك الخطوط وترتيب الصفحات.
+تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #LibreOffice #LibreOfficeWriter #PDF #نصائح_تقنية</div>
+  <div class="fulldesc" id="fd-HpyMnE6R8aU" data-title="ثغرة Zero-Day بـ Exchange OWA: مو متأثر Exchange Online | آي ويبيو #Shorts" data-date="2026-12-10" data-url="https://www.youtube.com/shorts/HpyMnE6R8aU">آي ويبيو 💡 في ثغرة zero-day بـ Microsoft Exchange Server عليها هجمات فعلية. بتخص Outlook على الويب (OWA) ولسا ما نزل لها تحديث أمني. Exchange Online مو متأثر، وMicrosoft نشرت mitigation مؤقت. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #CyberSecurity #Exchange #Microsoft #أمن_المعلومات #نصائح_تقنية</div>
+  <div class="fulldesc" id="fd-jHNcH-qKhvA" data-title="تقرير جديد عن backdoor اسمه PhantomNet | آي ويبيو #Shorts" data-date="2026-12-10" data-url="https://www.youtube.com/shorts/jHNcH-qKhvA">آي ويبيو 💡 باحثين من Kaspersky نشروا تقرير عن backdoor اسمه PhantomNet، مربوط بباب خلفي تاني اسمه EAGERBEE وبحملة HelloNet اللي استهدفت مؤسسات بروسيا وبيلاروسيا. وطريقة الدخول الأولى لسا مجهولة. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #CyberSecurity #Malware #Backdoor #أمن_المعلومات #نصائح_تقنية</div>
+  <div class="fulldesc" id="fd-1EYdmG-OkIM" data-title="جربت لعبة تدرّبك على الـ phishing من Google Labs | آي ويبيو #Shorts" data-date="2026-12-09" data-url="https://www.youtube.com/shorts/1EYdmG-OkIM">آي ويبيو 💡 جربت أداة Google Labs الجديدة Pillowfort وطلعتلي لعبة تدرّبك تميّز الـ phishing بثواني. تجربة، ومتاحة بكم دولة حالياً. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم. #AiWebio #CyberSecurity #Phishing #Google #AI #أمن_المعلومات #نصائح_تقنية</div>
+  <div class="fulldesc" id="fd-kMIPcFdMzWo" data-title="وكيل AI بيقرا إيميلاتك ممكن يتخدع! | آي ويبيو #Shorts" data-date="2026-12-09" data-url="https://www.youtube.com/shorts/kMIPcFdMzWo">وكيل الذكاء الاصطناعي اللي بيقرا إيميلاتك ممكن يتخدع بإيميل واحد 🔐 هاد اسمو Prompt Injection. بمسابقة هجوم نظمتها Google، من 848 محاولة ضد وكيل بيقرا الإيميلات، 15% من الهجمات نجحت بدون حماية، وأقل من 1% لما انحطّ فلتر منفصل قبل التنفيذ. الدرس: الـ system prompt لحاله مو حماية. المصدر: Google Bug Hunters. فيديو مولّد بالذكاء الاصطناعي. تابع قناة AiWebio لنصايح تقنية كل يوم. #AiWebio #CyberSecurity #AIAgents #PromptInjection #أمن_المعلومات #نصائح_تقنية</div>
+  <div class="fulldesc" id="fd-actzsndC914" data-title="هل كسرت Claude تشفير الإنترنت فعلاً؟ | آي ويبيو #Shorts" data-date="2026-12-09" data-url="https://www.youtube.com/shorts/actzsndC914">هل كسرت Claude تشفير الإنترنت فعلاً؟ 🔐 الجواب: لا. يوم 30 نوفمبر Anthropic نشرت 4 أبحاث رياضية نظرية عن التشفير المقاوم للكمبيوتر الكمي، وإشاعة إنو RSA انكسر كانت تكهنات ع السوشيال ميديا. وبـ 5 ديسمبر Anthropic و OpenAI قالتا إنهن لقوا نقاط ضعف بالرياضيات ورا بعض أنواع التشفير، بس مو خطر فوري، والانتقال للتشفير الجديد لازم يتسرّع قبل نص 2027. مقدمة الفيديو مولّدة بـ Google Flow.
+تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #CyberSecurity #Encryption #Claude #أمن_المعلومات #نصائح_تقنية</div>
+  <div class="fulldesc" id="fd-lp6E0GASxf4" data-title="اختبار استرجاع النسخ الاحتياطية | AiWebio" data-date="2026-12-08" data-url="https://www.youtube.com/shorts/lp6E0GASxf4">عندك نسخة احتياطية؟ جرّبت ترجّع منها مرة؟ 🔁
+النسخة اللي ما انجرّبت مجرد أمل مو حماية. كل شهر اختار ملف عشوائي وارجّعو على جهاز تاني، وتأكد إنو بيفتح، وجرّب مرة تسترجع مجلد كامل.
+تابع قناة AiWebio لنصايح تقنية كل يوم.
+#AiWebio #Backup #CyberSecurity #أمن_المعلومات #نصائح_تقنية</div>
+  <div class="fulldesc" id="fd-coIquIY7T60" data-title="Nemotron 3 Ultra مجاناً مع OpenCode | آي ويبيو #Shorts" data-date="2026-12-07" data-url="https://www.youtube.com/shorts/coIquIY7T60">آي ويبيو 💡 Nemotron 3 Ultra: موديل مفتوح الأوزان من NVIDIA بذاكرة مليون توكن، وبتجربه بمفتاح مجاني مع OpenCode. كودك بيروح لسيرفرات NVIDIA، فلا تحط أسرار، وحدود التجربة المجانية ممكن تتغير. جربته؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+
+#AiWebio #NVIDIA #OpenCode #AI #برمجة #Shorts</div>
+  <div class="fulldesc" id="fd-uC9-C0DCIGs" data-title="وصل جهاز بيشغّل نماذج AI ضخمة محلياً بدون سحابة! 💻 #Shorts" data-date="2026-12-07" data-url="https://www.youtube.com/shorts/uC9-C0DCIGs">آي ويبيو 💡 AMD Ryzen AI Halo: ميني PC بـ 128 جيجا ذاكرة موحدة بيشغّل نماذج AI لحد 200 مليار معامل محلياً بدون سحابة. السعر 3999 دولار وحصري بأميركا حالياً. رأيك بفكرة الـ AI المحلي؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+
+#آي_ويبيو #AMD #ذكاء_اصطناعي #RyzenAIHalo #تقنية #AI #Shorts</div>
+  <div class="fulldesc" id="fd-ee9_xVC42SA" data-title="نموذج AI انشالت منو الحماية بعد أيام من نزوله! 🔐 #Shorts" data-date="2026-12-07" data-url="https://www.youtube.com/shorts/ee9_xVC42SA">آي ويبيو 💡 بعد أيام من نزول نموذج Amazon Ergo مفتوح الأوزان، طلعت نسخة Ergo-Uncensored بتعديل 39 tensor فقط بتقنية abliteration. الدرس: &quot;أمان&quot; النماذج المفتوحة طبقة سطحية قابلة للتعديل. شو رأيك بمستقبل النماذج المفتوحة؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+
+#آي_ويبيو #ذكاء_اصطناعي #AmazonErgo #abliteration #AI #أمن_سيبراني #Shorts</div>
+  <div class="fulldesc" id="fd-I6YEZRaf1YI" data-title="SIEM vs EDR vs XDR" data-date="2026-12-05" data-url="https://www.youtube.com/shorts/I6YEZRaf1YI">آي ويبيو 💡 فاتورة مزيفة وصلت لموظفة: الـ EDR عزل الجهاز، الـ SIEM جمع السجلات، والـ XDR ركب القصة كلها بخطة زمنية وحدة. هيك بتتكامل أدوات الحماية. عرفت الفرق بيناتن؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم.
+#SIEM #EDR #XDR #Wazuh #cybersecurity</div>
+  <div class="fulldesc" id="fd-K8PuswhasHw" data-title="حسابك Google مفتوح بأجهزة نسيتها | آي ويبيو" data-date="2026-12-05" data-url="https://www.youtube.com/shorts/K8PuswhasHw">آي ويبيو 💡 حسابك Google ممكن يكون مفتوح بأجهزة نسيتها. هيك بتشوفها وبتسجل خروج منها بدقيقة. كم جهاز لقيت؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #Google #خصوصية #نصائح_تقنية #cybersecurity</div>
+  <div class="fulldesc" id="fd-WDPvyHVaVe4" data-title="افحص الرابط المشبوه بـ urlscan.io قبل ما تفتحه | آي ويبيو" data-date="2026-12-05" data-url="https://www.youtube.com/shorts/WDPvyHVaVe4">آي ويبيو 💡 وصلك رابط مشبوه؟ افحصه بـ urlscan.io قبل ما تفتحه، مجاناً وبدون ما تخاطر. أي رسالة وصلتك مؤخراً؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #فيشينغ #phishing #خصوصية #cybersecurity</div>
+  <div class="fulldesc" id="fd-1ypCnSrwAFc" data-title="الـ Passkey بتغنيك عن كلمة السر | آي ويبيو" data-date="2026-12-04" data-url="https://www.youtube.com/shorts/1ypCnSrwAFc">آي ويبيو 💡 الـ Passkey بتغنيك عن كلمة السر: بصمة أو وجه وما في شي ينسرق. جربتها؟ 👇 اشترك بالقناة لتوصلك نصيحة جديدة كل يوم. #آي_ويبيو #أمن_سيبراني #Passkeys #Google #خصوصية #cybersecurity</div>
+  <div class="fulldesc" id="fd-ikuDqWTmjjY" data-title="إعداد خصوصية مخفي في حساب Google | آي ويبيو #Shorts" data-date="2026-12-04" data-url="https://www.youtube.com/shorts/ikuDqWTmjjY">آي ويبيو 💡 إعداد خصوصية في حسابك على Google ممكن ما تعرف فيه: حفظ النشاط. حدد مدة الحذف التلقائي بدقيقة وحدة. جربتها؟ 👇 نشرح أدوات مجانية، مو من صنعنا. #آي_ويبيو #خصوصية #Google #أمن_سيبراني #cybersecurity #Shorts</div>
+
+  <div class="overlay" id="overlay">
+    <div class="panel" id="panel" role="dialog" aria-modal="true">
+      <button class="x" id="xbtn" aria-label="إغلاق">×</button>
+      <h4 id="mtitle"></h4>
+      <div class="pbody" id="mbody"></div>
+      <a class="plink" id="mlink" target="_blank" rel="noopener">المشاهدة على يوتيوب</a>
+      <span class="pdate" id="mdate"></span>
+    </div>
+  </div>
+
+  <footer>aiwebio.com</footer>
+<script>
+var overlay = document.getElementById('overlay');
+var panel = document.getElementById('panel');
+function openDesc(id) {
+  var d = document.getElementById('fd-' + id);
+  if (!d) return;
+  document.getElementById('mtitle').textContent = d.getAttribute('data-title');
+  document.getElementById('mbody').textContent = d.textContent;
+  document.getElementById('mdate').textContent = d.getAttribute('data-date');
+  document.getElementById('mlink').href = d.getAttribute('data-url');
+  overlay.classList.add('open');
+}
+function closeDesc() { overlay.classList.remove('open'); }
+panel.addEventListener('mouseleave', closeDesc);
+overlay.addEventListener('click', function (e) { if (e.target === overlay) closeDesc(); });
+document.getElementById('xbtn').addEventListener('click', closeDesc);
+if (location.hash.indexOf('#desc-') === 0) openDesc(location.hash.slice(6));
+</script>
+</body>
+</html>
