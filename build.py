@@ -28,6 +28,10 @@ NS = {
 
 def fetch_videos():
     if os.environ.get('AIWEBIO_DEPLOY_PUBLISHED_BASELINE') == 'true':
+        state_path = os.path.join(OUT, os.environ.get('AIWEBIO_ARCHIVE_STATE', 'archive-state.json'))
+        current_catalog = stored_rows(state_path)
+        if current_catalog:
+            return current_catalog[:15]
         rss = ET.parse(os.path.join(OUT, 'feed.xml'))
         if rss.findtext('channel/link') != SITE + '/':
             sys.exit('Unexpected site in the checked-in public feed')
@@ -270,8 +274,8 @@ def build_html(vids, archive_path=None, previous=None, following=None):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AiWebio | آي ويبيو — نصيحة تقنية كل يوم</title>
-<meta name="description" content="قناة AiWebio (آي ويبيو): نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم. تابعنا ع يوتيوب وتيك توك وإنستغرام.">
+<title>AiWebio | نصيحة تقنية كل يوم</title>
+<meta name="description" content="قناة AiWebio: نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم. تابعنا ع يوتيوب وتيك توك وإنستغرام.">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="AiWebio videos" href="{SITE}/feed.xml">
 <script type="application/ld+json">
@@ -279,7 +283,6 @@ def build_html(vids, archive_path=None, previous=None, following=None):
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "AiWebio",
-  "alternateName": "آي ويبيو",
   "url": "{SITE}/",
   "logo": "{SITE}/logo.png",
   "description": "نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم.",
@@ -295,7 +298,6 @@ def build_html(vids, archive_path=None, previous=None, following=None):
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "AiWebio",
-  "alternateName": "آي ويبيو",
   "url": "{SITE}/"
 }}
 </script>
@@ -303,7 +305,7 @@ def build_html(vids, archive_path=None, previous=None, following=None):
 </head>
 <body>
   <img class="logo" src="/logo.png" alt="AiWebio logo">
-  <h1><span dir="ltr">AiWebio</span> <span class="ar">| آي ويبيو</span></h1>
+  <h1 dir="ltr">AiWebio</h1>
   <p class="tagline">نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم، باختصار.</p>
   <nav class="links">
     <a href="https://www.youtube.com/@aiwebio">يوتيوب<small>@aiwebio</small></a>
@@ -352,7 +354,7 @@ def build_feed(vids):
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>AiWebio | آي ويبيو</title>
+  <title>AiWebio</title>
   <link>{SITE}/</link>
   <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
   <description>نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم، باختصار.</description>
