@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '5 6,21 * * *'
   workflow_dispatch:
+    inputs:
+      deploy_published_baseline:
+        description: 'Deploy the checked-in public catalog only if YouTube RSS is unavailable (not a refresh).'
+        required: false
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -22,7 +28,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Rebuild gallery from YouTube RSS
+      - name: Build gallery from its public source
+        env:
+          AIWEBIO_DEPLOY_PUBLISHED_BASELINE: ${{ inputs.deploy_published_baseline }}
         run: python build.py
       - name: Stage and validate public gallery
         run: |
