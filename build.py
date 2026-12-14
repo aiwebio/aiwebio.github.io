@@ -336,7 +336,7 @@ def build_html(vids, archive_path=None, previous=None, following=None, page=1, p
 </head>
 <body>
   <img class="logo" src="/logo.png" alt="AiWebio logo">
-  <h1 dir="ltr">AiWebio</h1>
+  <h1 dir="ltr">AiWebio | <span class="ar">إي آي ويبيو</span></h1>
   <p class="tagline">نصايح تقنية وأمن سيبراني وأدوات ذكاء اصطناعي كل يوم، باختصار.</p>
   <nav class="links">
     <a href="https://www.youtube.com/@aiwebio">يوتيوب<small>@aiwebio</small></a>
