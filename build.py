@@ -141,6 +141,12 @@ CSS = """
   .gallery-search { max-width:640px; margin:0 auto 22px; text-align:right; }
   .archive-nav { margin:0 auto 16px; }
   .archive-nav a { color:#a4fbf9; margin:0 6px; }
+  .all-videos { display:inline-block; margin:28px auto 0; padding:14px 28px; border-radius:16px; background:rgba(15,40,58,.85); border:1.5px solid rgba(112,204,211,.55); color:#a4fbf9; text-decoration:none; font-size:19px; }
+  .all-videos:hover { background:rgba(24,60,84,.95); }
+  .pager { display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap; margin:22px auto 0; font-size:16px; color:#c9d6e2; }
+  .pager a { color:#a4fbf9; }
+  .pager input { width:76px; font:inherit; border:1px solid #56949b; border-radius:9px; padding:9px 12px; background:#0f283a; color:#f4f1e6; text-align:center; }
+  .pager button { font:inherit; border:1px solid #56949b; border-radius:9px; padding:9px 16px; background:#0f283a; color:#a4fbf9; cursor:pointer; }
   .gallery-search label { display:block; margin-bottom:6px; }
   .search-row { display:flex; gap:8px; }
   .search-row input,.search-row button { font:inherit; border:1px solid #56949b; border-radius:9px; padding:9px 12px; background:#0f283a; color:#f4f1e6; }
@@ -241,10 +247,20 @@ async function searchGallery() {
 searchForm.addEventListener('submit', event => { event.preventDefault(); searchGallery(); });
 searchInput.addEventListener('input', () => { if (!searchInput.value.trim()) searchGallery(); });
 searchForm.hidden = false;
+function jumpToArchivePage(event) {
+  event.preventDefault();
+  const input = event.target.querySelector('input[type="number"]');
+  const max = parseInt(input.max, 10);
+  let n = parseInt(input.value, 10);
+  if (isNaN(n)) n = 1;
+  n = Math.min(Math.max(n, 1), max);
+  window.location.href = n <= 1 ? '/archive/' : '/archive/' + n + '/';
+  return false;
+}
 """
 
 
-def build_html(vids, archive_path=None, previous=None, following=None):
+def build_html(vids, archive_path=None, previous=None, following=None, page=1, pages=1, total=0):
     cards = []
     for v in vids:
         t = html.escape(v["title"])
@@ -269,6 +285,21 @@ def build_html(vids, archive_path=None, previous=None, following=None):
     if following:
         archive_nav += f'<a href="{following}">الصفحة التالية</a>'
     search_help = '<p>البحث بيشمل كل فيديوهات الأرشيف.</p>'
+    jump = (f'<form class="pager" onsubmit="return jumpToArchivePage(event)">'
+            f'<label for="page-number">صفحة</label>'
+            f'<input type="number" id="page-number" min="1" max="{pages}" value="{page}" inputmode="numeric">'
+            f'<span>من {pages}</span>'
+            f'<button type="submit">انتقال</button></form>') if pages > 1 else ''
+    if is_home:
+        bottom_nav = f'<p><a class="all-videos" href="/archive/">كل الفيديوهات ({total})</a></p>' + jump
+    else:
+        bottom_nav = '<nav class="pager" aria-label="صفحات الأرشيف">'
+        if previous:
+            bottom_nav += f'<a href="{previous}">الصفحة السابقة</a>'
+        bottom_nav += jump
+        if following:
+            bottom_nav += f'<a href="{following}">الصفحة التالية</a>'
+        bottom_nav += '</nav>'
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -327,6 +358,7 @@ def build_html(vids, archive_path=None, previous=None, following=None):
     <div class="grid">
 {chr(10).join(cards)}
     </div>
+    {bottom_nav}
   </section>
 
   <footer>aiwebio.com</footer>
@@ -502,13 +534,14 @@ def main():
         with open(os.path.join(path, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(build_html(vids[(page-1)*size:page*size], archive_url(page),
                                archive_url(page-1) if page > 1 else None,
-                               archive_url(page+1) if page < pages else None))
+                               archive_url(page+1) if page < pages else None,
+                               page=page, pages=pages, total=len(vids)))
     with open(os.path.join(OUT, 'archive-state.json'), 'w', encoding='utf-8') as f:
         json.dump(vids, f, ensure_ascii=False, indent=2)
         f.write('\n')
     with open(os.path.join(root, 'index-data.json'), 'w', encoding='utf-8') as f:
         json.dump(vids, f, ensure_ascii=False)
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(build_html(vids[:15]))
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(build_html(vids[:15], pages=pages, total=len(vids)))
     open(os.path.join(OUT, 'feed.xml'), 'w', encoding='utf-8').write(build_feed(vids[:15]))
     open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write(ROBOTS)
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write(build_sitemap(vids, pages))
