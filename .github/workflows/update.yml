@@ -13,6 +13,10 @@ on:
         type: boolean
         default: false
 
+  schedule:
+    # 01:00 UTC = 02:00 Berlin (CET). GitHub cron is UTC; in summer it lands at 03:00 local.
+    - cron: '0 1 * * *'
+
 permissions: {}
 
 concurrency:
