@@ -18,6 +18,13 @@ from datetime import datetime
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=UCEvQH2218jqmtV8wDp_dd6w"
 SITE = "https://aiwebio.com"
 FACEBOOK_URL = "https://www.facebook.com/aiwebio"
+FOLLOW_LINKS = (
+    "https://aiwebio.com/",
+    "https://www.youtube.com/@aiwebio",
+    "https://www.tiktok.com/@aiwebio",
+    "https://www.instagram.com/aiwebio_ar",
+    FACEBOOK_URL,
+)
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 NS = {
@@ -434,6 +441,9 @@ def build_watch(v):
     title = html.escape(v['title'])
     rendered_description = video_description(v['desc'])
     desc = html.escape(rendered_description)
+    for follow_url in FOLLOW_LINKS:
+        anchor = f'<a href="{follow_url}" target="_blank" rel="noopener">{follow_url}</a>'
+        desc = desc.replace(html.escape(follow_url), anchor)
     url = watch_url(v)
     youtube = f'https://www.youtube.com/shorts/{vid}'
     embed = f'https://www.youtube-nocookie.com/embed/{vid}'
