@@ -170,6 +170,8 @@ CSS = """
     .card h3{ font-size:14px; }
     .card .excerpt{ font-size:13px; }
     .card .more{ font-size:13px; }
+    .card time { min-height:28px; padding:5px 0; line-height:18px; }
+    .card .more { display:inline-flex; align-items:center; min-height:32px; padding:8px 10px; line-height:16px; }
     .logo{ width:96px; height:96px; margin-bottom:20px; }
   }
 """
