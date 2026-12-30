@@ -17,6 +17,7 @@ from datetime import datetime
 
 FEED_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=UCEvQH2218jqmtV8wDp_dd6w"
 SITE = "https://aiwebio.com"
+FACEBOOK_URL = "https://www.facebook.com/aiwebio"
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 NS = {
@@ -82,6 +83,14 @@ def fetch_videos():
             "desc": (desc or "").strip(),
         })
     return vids
+
+
+def video_description(text):
+    """Add the Facebook follow link unless the source description already has it."""
+    if re.search(r"https?://(?:www\.)?facebook\.com/aiwebio(?:[/?#]|\b)", text, re.IGNORECASE):
+        return text
+    follow_line = f"تابعنا على فيسبوك: {FACEBOOK_URL}"
+    return f"{text}\n{follow_line}" if text else follow_line
 
 
 def first_sentence(text, cap=140):
@@ -322,7 +331,8 @@ def build_html(vids, archive_path=None, previous=None, following=None, page=1, p
   "sameAs": [
     "https://www.youtube.com/@aiwebio",
     "https://www.tiktok.com/@aiwebio",
-    "https://www.instagram.com/aiwebio_ar"
+    "https://www.instagram.com/aiwebio_ar",
+    "{FACEBOOK_URL}"
   ]
 }}
 </script>
@@ -344,6 +354,7 @@ def build_html(vids, archive_path=None, previous=None, following=None, page=1, p
     <a href="https://www.youtube.com/@aiwebio">يوتيوب<small>@aiwebio</small></a>
     <a href="https://www.tiktok.com/@aiwebio">تيك توك<small>@aiwebio</small></a>
     <a href="https://www.instagram.com/aiwebio_ar">إنستغرام<small>@aiwebio_ar</small></a>
+    <a href="{FACEBOOK_URL}">فيسبوك<small>@aiwebio</small></a>
   </nav>
 
   <section class="gallery">
@@ -383,7 +394,7 @@ def build_feed(vids):
     <link>{url}</link>
     <guid isPermaLink="true">{url}</guid>
     <pubDate>{v['date']}T12:00:00Z</pubDate>
-    <description>{cdata(v['desc'])}</description>
+    <description>{cdata(video_description(v['desc']))}</description>
   </item>""")
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -421,14 +432,15 @@ def watch_url(v):
 def build_watch(v):
     vid = v['id']
     title = html.escape(v['title'])
-    desc = html.escape(v['desc'])
+    rendered_description = video_description(v['desc'])
+    desc = html.escape(rendered_description)
     url = watch_url(v)
     youtube = f'https://www.youtube.com/shorts/{vid}'
     embed = f'https://www.youtube-nocookie.com/embed/{vid}'
     thumb = f'{SITE}/thumbs/{vid}.jpg'
     structured = json.dumps({
         '@context': 'https://schema.org', '@type': 'VideoObject',
-        'name': v['title'], 'description': v['desc'], 'thumbnailUrl': [thumb],
+        'name': v['title'], 'description': rendered_description, 'thumbnailUrl': [thumb],
         'uploadDate': v['published'], 'embedUrl': embed, 'url': url,
     }, ensure_ascii=False).replace('<', '\\u003c')
     return f'''<!doctype html>
