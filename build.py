@@ -545,6 +545,16 @@ def main():
     fresh = fetch_videos()
     if not fresh:
         sys.exit('no videos in feed; keeping existing site')
+    # Videos the RSS window has aged out are kept in archive-extra.json and merged here.
+    extra_path = os.path.join(OUT, 'archive-extra.json')
+    if os.path.isfile(extra_path):
+        with open(extra_path, encoding='utf-8') as f:
+            extra_rows = json.load(f)
+        have = {row['id'] for row in fresh}
+        for row in extra_rows:
+            if row.get('id') and row['id'] not in have:
+                fresh.append(row)
+                have.add(row['id'])
     vids = merge_catalog(fresh)
     download_thumbs(vids)
     root = os.path.join(OUT, 'archive')
