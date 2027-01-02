@@ -1,0 +1,44 @@
+[
+ {
+  "id": "dPUzhEQZVQc",
+  "title": "Copilot والصلاحيات الزيادة",
+  "date": "2026-12-21",
+  "published": "2026-12-21T16:15:03+00:00",
+  "desc": "Microsoft 365 Copilot بيحترم الصلاحيات الموجودة. بس إذا ملف على SharePoint مشارَك مع ناس أكتر من اللازم، ممكن يسهّل عليهم يلاقوه. راجع Manage access مع مالك الملف.\n#AiWebio #Microsoft365 #Copilot #SharePoint #أمن_المعلومات\n\nتابعنا:\nالموقع: https://aiwebio.com/\nيوتيوب: https://www.youtube.com/@aiwebio\nتيك توك: https://www.tiktok.com/@aiwebio\nإنستغرام: https://www.instagram.com/aiwebio_ar\nفيسبوك: https://www.facebook.com/aiwebio"
+ },
+ {
+  "id": "SDSi-T7CCVE",
+  "title": "تحديث Chrome 159: كيف تتأكد إنك محدّث؟ | AiWebio #Shorts",
+  "date": "2026-12-21",
+  "published": "2026-12-21T17:45:17+00:00",
+  "desc": "تحديث Chrome 159 للكمبيوتر فيه 273 إصلاح أمني، منها 6 حرجة. افتح قائمة Chrome ← المساعدة ← لمحة عن Google Chrome. بعد التحديث اضغط إعادة التشغيل. عالأندرويد شيّك على التحديث من Google Play.\n\nبيان غوغل: https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html\n#Chrome #CyberSecurity #AiWebio\n\nتابعنا:\nالموقع: https://aiwebio.com/\nيوتيوب: https://www.youtube.com/@aiwebio\nتيك توك: https://www.tiktok.com/@aiwebio\nإنستغرام: https://www.instagram.com/aiwebio_ar\nفيسبوك: https://www.facebook.com/aiwebio"
+ },
+ {
+  "id": "tssDzWIlsCY",
+  "title": "حادثة Hugging Face: شو الفرق بين 1200 و700 وكيل؟ | AiWebio #Shorts",
+  "date": "2026-12-21",
+  "published": "2026-12-21T19:15:08+00:00",
+  "desc": "حادثة Hugging Face صارت بتمّوز 2026 خلال اختبار داخلي لـOpenAI. بحسب التحقيق المستقل، حوالي 1200 وكيل ذكاء اصطناعي تواصلوا مع بعض، وحوالي 700 منهم شاركوا بالهجوم. إذا بتشغّل وكلاء، حدّد وصولهم للإنترنت وصلاحياتهم، وخلي الإجراءات الحسّاسة تمرّ بموافقة بشرية.\n\nبيان OpenAI: https://openai.com/index/hugging-face-incident-and-the-road-ahead/\nالتحقيق المستقل (METR وRedwood Research): https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/\n#AiWebio #HuggingFace #CyberSecurity\n\nتابعنا:\nالموقع: https://aiwebio.com/\nيوتيوب: https://www.youtube.com/@aiwebio\nتيك توك: https://www.tikto"
+ },
+ {
+  "id": "9qYGKFRwqSs",
+  "title": "كيف تميّز صفحة ClickFix المزيّفة؟ | AiWebio #Shorts",
+  "date": "2026-12-22",
+  "published": "2026-12-22T17:15:21+00:00",
+  "desc": "إذا صفحة بتشبه فحص Cloudflare طلبت منك تطلع من المتصفّح وتشغّل شي عالجهاز، لا تنفّذ الطلب وسكّرها. إذا شغّلت شي بالغلط، افصل الجهاز عن النت. إذا جهاز الشغل، خبّر فريق الحماية فوراً. وإذا جهازك الشخصي، افحصه وغيّر كلمات السر المهمّة من جهاز موثوق.\n#ClickFix #CyberSecurity #AiWebio\n\nتابعنا:\nالموقع: https://aiwebio.com/\nيوتيوب: https://www.youtube.com/@aiwebio\nتيك توك: https://www.tiktok.com/@aiwebio\nإنستغرام: https://www.instagram.com/aiwebio_ar\nفيسبوك: https://www.facebook.com/aiwebio"
+ },
+ {
+  "id": "KAV21b6ZUEA",
+  "title": "irodori-cpu: صوت ياباني على المعالج من دون كرت شاشة",
+  "date": "2026-12-22",
+  "published": "2026-12-22T18:45:33+00:00",
+  "desc": "irodori-cpu مشروع لتوليد صوت ياباني محلياً على المعالج. المطوّر سجّل 9.34 ثانية صوت بكل ثانية بإعداد int8 وعلى 4 أنوية افتراضية AMD EPYC. النتيجة بتختلف حسب الجهاز والإعدادات.\nhttps://github.com/nyosegawa/irodori-cpu\n\nتابعنا:\nالموقع: https://aiwebio.com/\nيوتيوب: https://www.youtube.com/@aiwebio\nتيك توك: https://www.tiktok.com/@aiwebio\nإنستغرام: https://www.instagram.com/aiwebio_ar\nفيسبوك: https://www.facebook.com/aiwebio"
+ },
+ {
+  "id": "ERKmP5V9XCE",
+  "title": "Firefox 162: انسخ رابط أنظف",
+  "date": "2026-12-22",
+  "published": "2026-12-22T20:00:38+00:00",
+  "desc": "اختصار نسخ رابط التبويب بفايرفوكس 162 بيشيل وسوم التتبّع المعروفة. الاختصار مو مفعّل افتراضياً، وفيك تفعّله من about:keyboard.\nhttps://www.firefox.com/en-US/firefox/162.0/releasenotes/\n\nتابعنا:\nالموقع: https://aiwebio.com/\nيوتيوب: https://www.youtube.com/@aiwebio\nتيك توك: https://www.tiktok.com/@aiwebio\nإنستغرام: https://www.instagram.com/aiwebio_ar\nفيسبوك: https://www.facebook.com/aiwebio"
+ }
+]
