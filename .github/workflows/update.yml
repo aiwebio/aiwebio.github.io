@@ -45,6 +45,18 @@ jobs:
             curl --fail --silent --show-error --max-time 30 --retry 2 -o archive-state.json 'https://aiwebio.com/archive/index-data.json'
             python -c 'import json; rows=json.load(open("archive-state.json")); assert isinstance(rows,list) and len(rows)>=16, "Invalid public archive state"'
           fi
+      - name: Merge checked-in extra videos into the archive state
+        run: |
+          python - <<'PY'
+          import json
+          state = json.load(open('archive-state.json'))
+          extra = json.load(open('archive-extra.json'))
+          have = {row['id'] for row in state}
+          added = [row for row in extra if row.get('id') and row['id'] not in have]
+          state.extend(added)
+          json.dump(state, open('archive-state.json', 'w'), ensure_ascii=False)
+          print('merged', len(added), 'extra video(s)')
+          PY
       - name: Build gallery from its public source
         env:
           AIWEBIO_ARCHIVE_RELEASE: "true"
