@@ -1,0 +1,109 @@
+name: Update gallery with checked-in extras
+on:
+  workflow_dispatch:
+    inputs:
+      initialize_archive:
+        description: 'First archive deployment only: initialize using the verified seed and recent YouTube feed.'
+        required: false
+        type: boolean
+        default: false
+      deploy_published_baseline:
+        description: 'Deploy the checked-in public catalog only if YouTube RSS is unavailable (not a refresh).'
+        required: false
+        type: boolean
+        default: false
+
+  schedule:
+    # 01:00 UTC = 02:00 Berlin (CET). GitHub cron is UTC; in summer it lands at 03:00 local.
+    - cron: '10 1 * * *'
+
+permissions: {}
+
+concurrency:
+  group: aiwebio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the current archive before refreshing
+        env:
+          INITIALIZE_ARCHIVE: ${{ inputs.initialize_archive }}
+        run: |
+          if [ "$INITIALIZE_ARCHIVE" = 'true' ]; then
+            test "$(curl --silent --show-error --max-time 25 --output /tmp/aiwebio-initial-status --write-out '%{http_code}' https://aiwebio.com/archive/index-data.json)" = '404'
+          else
+            curl --fail --silent --show-error --max-time 30 --retry 2 -o archive-state.json 'https://aiwebio.com/archive/index-data.json'
+            python -c 'import json; rows=json.load(open("archive-state.json")); assert isinstance(rows,list) and len(rows)>=16, "Invalid public archive state"'
+          fi
+      - name: Merge checked-in extra videos into the archive state
+        run: |
+          python - <<'PY'
+          import json
+          state = json.load(open('archive-state.json'))
+          extra = json.load(open('archive-extra.json'))
+          have = {row['id'] for row in state}
+          added = [row for row in extra if row.get('id') and row['id'] not in have]
+          state.extend(added)
+          json.dump(state, open('archive-state.json', 'w'), ensure_ascii=False)
+          print('merged', len(added), 'extra video(s)')
+          PY
+      - name: Build gallery from its public source
+        env:
+          AIWEBIO_ARCHIVE_RELEASE: "true"
+          AIWEBIO_DEPLOY_PUBLISHED_BASELINE: ${{ inputs.deploy_published_baseline }}
+        run: python build.py
+      - name: Stage and validate public gallery
+        run: |
+          mkdir public
+          cp index.html feed.xml sitemap.xml robots.txt logo.png CNAME public/
+          cp -R thumbs public/
+          cp -R watch public/
+          cp -R archive public/
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          import xml.etree.ElementTree as ET
+          site = Path('public')
+          assert (site / 'CNAME').read_text().strip() == 'aiwebio.com'
+          items = ET.parse(site / 'feed.xml').findall('./channel/item')
+          assert items, 'YouTube feed returned no entries'
+          for item in items:
+              url = item.findtext('link', '')
+              assert url.startswith('https://www.youtube.com/shorts/'), url
+              identifier = url.rsplit('/', 1)[-1]
+              assert (site / 'thumbs' / f'{identifier}.jpg').is_file(), f'Missing thumbnail: {identifier}'
+              assert (site / "watch" / identifier / "index.html").is_file(), f"Missing watch page: {identifier}"
+          ET.parse(site / 'sitemap.xml')
+          archive = json.loads((site / 'archive' / 'index-data.json').read_text())
+          assert len({record['id'] for record in archive}) == len(archive)
+          for record in archive:
+              identifier = record['id']
+              assert (site / 'watch' / identifier / 'index.html').is_file()
+              assert (site / 'thumbs' / f'{identifier}.jpg').is_file(), f'Missing archive thumbnail: {identifier}'
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the refreshed gallery to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
